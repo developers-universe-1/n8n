@@ -1,8 +1,8 @@
 import type { Project, SharedCredentialsRepository, User } from '@n8n/db';
 import { mock } from 'jest-mock-extended';
+
 import type { CredentialTypes } from '@/credential-types';
 import type { CredentialsFinderService } from '@/credentials/credentials-finder.service';
-
 import { BadRequestError } from '@/errors/response-errors/bad-request.error';
 
 import { CredentialResolutionService } from '../credential-resolution';
@@ -77,6 +77,12 @@ describe('CredentialResolutionService', () => {
 		await expect(
 			resolver.validateCredentialReferences([], 'name-and-type' as 'id-only', targetProject, user),
 		).rejects.toBeInstanceOf(BadRequestError);
+	});
+
+	it('rejects unsupported credential missing modes', () => {
+		expect(() =>
+			resolver.assertNoFailures({ matched: [], failures: [] }, 'create-stub' as 'must-preexist'),
+		).toThrow(BadRequestError);
 	});
 
 	it('resolves credentials declared in the manifest', async () => {

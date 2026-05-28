@@ -7,6 +7,7 @@ export const IMPORT_PACKAGE_REQUEST_FORM_FIELDS = [
 	'projectId',
 	'folderId',
 	'credentialMatchingMode',
+	'credentialMissingMode',
 ] as const;
 
 /** Multipart text fields: empty / whitespace-only values become `undefined`. */
@@ -23,4 +24,5 @@ export class ImportPackageRequestDto extends Z.class({
 	projectId: optionalFormId,
 	folderId: optionalFormId,
 	credentialMatchingMode: z.enum(['id-only']).optional().default('id-only'),
+	credentialMissingMode: z.enum(['must-preexist']).optional().default('must-preexist'),
 }) {}

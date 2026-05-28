@@ -15,7 +15,6 @@ import { createFolder } from '@test-integration/db/folders';
 import { createMember, createOwner } from '@test-integration/db/users';
 import { LicenseMocker } from '@test-integration/license';
 
-import { CredentialResolutionFailedError } from '../entities/credential/credential-resolution';
 import { N8nPackagesService } from '../n8n-packages.service';
 import { TarPackageWriter } from '../io/tar/tar-package-writer';
 import { FORMAT_VERSION } from '../spec/constants';

@@ -14,6 +14,7 @@ import { BadRequestError } from '@/errors/response-errors/bad-request.error';
 
 import type {
 	CredentialMatchingMode,
+	CredentialMissingMode,
 	CredentialResolutionFailure,
 	CredentialResolution,
 	ImportPreflight,
@@ -78,21 +79,26 @@ export class CredentialResolutionService {
 	async resolveForImport(
 		prepared: PreparedWorkflow[],
 		manifestCredentials: ManifestCredentialRequirement[] | undefined,
-		mode: CredentialMatchingMode,
+		matchingMode: CredentialMatchingMode,
+		missingMode: CredentialMissingMode,
 		targetProject: Project,
 		user: User,
 	): Promise<ImportPreflight> {
 		const credentialResolution = await this.validateCredentialReferences(
 			manifestCredentials,
-			mode,
+			matchingMode,
 			targetProject,
 			user,
 		);
-		this.assertNoFailures(credentialResolution);
+		this.assertNoFailures(credentialResolution, missingMode);
 		return { prepared, credentialResolution };
 	}
 
-	assertNoFailures(plan: CredentialResolution): void {
+	assertNoFailures(plan: CredentialResolution, missingMode: CredentialMissingMode): void {
+		if (missingMode !== 'must-preexist') {
+			throw new BadRequestError(`Unsupported credential missing mode: ${missingMode as string}`);
+		}
+
 		if (plan.failures.length === 0) {
 			return;
 		}

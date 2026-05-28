@@ -10,8 +10,9 @@ post:
 
     Imports a gzip-compressed tar package (`.n8np`) into the target project. Send the
     archive as the multipart field `package`. Optional routing uses form fields
-    `projectId`, `folderId`, and `credentialMatchingMode` (omit or leave empty for
-    defaults). Maximum upload size is `N8N_ENDPOINTS_PAYLOAD_SIZE_MAX` MB (default 16).
+    `projectId`, `folderId`, `credentialMatchingMode`, and `credentialMissingMode`
+    (omit or leave empty for defaults). Maximum upload size is
+    `N8N_ENDPOINTS_PAYLOAD_SIZE_MAX` MB (default 16).
 
     The package must declare its manifest at `manifest.json` and include every file
     referenced by the manifest. The caller is authorised through the `workflow:import`
@@ -51,6 +52,15 @@ post:
               description: >
                 How credential references in `requirements.credentials` are matched on
                 the target instance. Only `id-only` is supported today.
+            credentialMissingMode:
+              type: string
+              enum:
+                - must-preexist
+              default: must-preexist
+              description: >
+                What to do when a credential reference cannot be resolved.
+                `must-preexist` requires every referenced credential to already
+                exist and be accessible on the target instance.
   responses:
     '200':
       description: Import succeeded.

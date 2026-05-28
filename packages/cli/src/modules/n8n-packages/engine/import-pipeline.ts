@@ -18,6 +18,7 @@ import { WorkflowSerializer } from '../entities/workflow/workflow.serializer';
 import { TarPackageReader } from '../io/tar/tar-package-reader';
 import type {
 	CredentialMatchingMode,
+	CredentialMissingMode,
 	ImportPackageRequest,
 	ImportPreflight,
 	ImportResult,
@@ -39,6 +40,7 @@ interface ImportRunContext {
 	target: ImportTarget;
 	project: Project;
 	credentialMatchingMode: CredentialMatchingMode;
+	credentialMissingMode: CredentialMissingMode;
 }
 
 @Service()
@@ -86,6 +88,7 @@ export class ImportPipeline {
 			target,
 			project,
 			credentialMatchingMode: request.credentialMatchingMode ?? 'id-only',
+			credentialMissingMode: request.credentialMissingMode ?? 'must-preexist',
 		};
 	}
 
@@ -100,6 +103,7 @@ export class ImportPipeline {
 			prepared,
 			context.manifest.requirements?.credentials,
 			context.credentialMatchingMode,
+			context.credentialMissingMode,
 			context.project,
 			user,
 		);

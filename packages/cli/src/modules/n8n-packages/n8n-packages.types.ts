@@ -4,6 +4,7 @@ import type { User, WorkflowEntity } from '@n8n/db';
 export type { CredentialResolutionFailure, CredentialResolutionFailedMeta };
 
 export type CredentialMatchingMode = 'id-only';
+export type CredentialMissingMode = 'must-preexist';
 
 export interface ExportWorkflowsRequest {
 	user: User;
@@ -21,6 +22,7 @@ export interface ImportPackageRequest {
 	folderId?: string;
 	packageBuffer: Buffer;
 	credentialMatchingMode?: CredentialMatchingMode;
+	credentialMissingMode?: CredentialMissingMode;
 }
 
 export interface ImportedWorkflowSummary {

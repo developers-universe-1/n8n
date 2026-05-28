@@ -1,11 +1,14 @@
 import { ImportPackageRequestDto } from '../import-package-request.dto';
 
 describe('ImportPackageRequestDto', () => {
-	it('accepts omitted routing fields and defaults credentialMatchingMode to id-only', () => {
+	it('accepts omitted routing fields and defaults credential modes', () => {
 		const result = ImportPackageRequestDto.safeParse({});
 		expect(result.success).toBe(true);
 		if (result.success) {
-			expect(result.data).toEqual({ credentialMatchingMode: 'id-only' });
+			expect(result.data).toEqual({
+				credentialMatchingMode: 'id-only',
+				credentialMissingMode: 'must-preexist',
+			});
 		}
 	});
 
@@ -13,7 +16,10 @@ describe('ImportPackageRequestDto', () => {
 		const result = ImportPackageRequestDto.safeParse({ projectId: '', folderId: '   ' });
 		expect(result.success).toBe(true);
 		if (result.success) {
-			expect(result.data).toEqual({ credentialMatchingMode: 'id-only' });
+			expect(result.data).toEqual({
+				credentialMatchingMode: 'id-only',
+				credentialMissingMode: 'must-preexist',
+			});
 		}
 	});
 
@@ -28,6 +34,7 @@ describe('ImportPackageRequestDto', () => {
 				projectId: 'proj-1',
 				folderId: 'fld-1',
 				credentialMatchingMode: 'id-only',
+				credentialMissingMode: 'must-preexist',
 			});
 		}
 	});
@@ -42,6 +49,7 @@ describe('ImportPackageRequestDto', () => {
 			expect(result.data).toEqual({
 				projectId: 'proj-1',
 				credentialMatchingMode: 'id-only',
+				credentialMissingMode: 'must-preexist',
 			});
 		}
 	});
@@ -49,6 +57,12 @@ describe('ImportPackageRequestDto', () => {
 	it('rejects unsupported credentialMatchingMode values', () => {
 		expect(
 			ImportPackageRequestDto.safeParse({ credentialMatchingMode: 'name-and-type' }).success,
+		).toBe(false);
+	});
+
+	it('rejects unsupported credentialMissingMode values', () => {
+		expect(
+			ImportPackageRequestDto.safeParse({ credentialMissingMode: 'create-stub' }).success,
 		).toBe(false);
 	});
 
